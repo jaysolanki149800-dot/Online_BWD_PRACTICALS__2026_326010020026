@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>College Event Media - Practical 08</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f4f6f9;
+      color: #222;
+      line-height: 1.6;
+    }
+    header {
+      background-color: #1e3a8a;
+      color: #ffffff;
+      padding: 24px 16px;
+      text-align: center;
+    }
+    header p {
+      margin: 6px 0 0;
+      color: #dbeafe;
+    }
+    main {
+      max-width: 860px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+    .media-card {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+    h2 {
+      margin-top: 0;
+      color: #1e3a8a;
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+    .event-photo {
+      width: 100%;
+      max-height: 380px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background-color: #e2e8f0;
+    }
+    audio {
+      width: 100%;
+      margin-top: 10px;
+    }
+    video {
+      width: 100%;
+      max-height: 440px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background-color: #0f172a;
+      margin-top: 10px;
+    }
+    .note {
+      font-size: 13px;
+      color: #475569;
+      margin-top: 8px;
+    }
+    footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 14px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Annual Tech &amp; Cultural Fest &mdash; Media Showcase</h1>
+    <p>Faculty of Computer Applications &bull; Lab Practical 08</p>
+  </header>
+
+  <main>
+    <section class="media-card">
+      <h2>1. Event Photograph</h2>
+      <p>Highlights from the campus tech symposium and student exhibition.</p>
+      <img
+        src="event-photo.jpg"
+        alt="College event photograph"
+        class="event-photo"
+      />
+    </section>
+
+    <section class="media-card">
+      <h2>2. Promotional Audio</h2>
+      <p>Listen to the official audio promo for the upcoming college event.</p>
+      <audio controls preload="metadata">
+        <source src="promo-audio.mp3" type="audio/mpeg" />
+        Your browser does not support the HTML5 audio element.
+      </audio>
+      <p class="note">Use the play/pause, timeline, and volume controls on the audio player.</p>
+    </section>
+
+    <section class="media-card">
+      <h2>3. Event Video</h2>
+      <p>Watch the event recap and highlight video below.</p>
+      <video controls preload="metadata" poster="event-photo.jpg">
+        <source src="event-video.mp4" type="video/mp4" />
+        Your browser does not support the HTML5 video element.
+      </video>
+      <p class="note">Use the play/pause, seek bar, volume, and fullscreen controls on the video player.</p>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Faculty of Computer Applications | Lab Practical 08
+  </footer>
+</body>
+</html>

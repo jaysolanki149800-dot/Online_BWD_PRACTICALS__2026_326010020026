@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HTML5 Canvas &amp; Marwadi University SVG - Practical 09</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f4f6f9;
+      color: #222;
+      line-height: 1.6;
+    }
+    header {
+      background-color: #0091a8;
+      color: #ffffff;
+      padding: 24px 16px;
+      text-align: center;
+    }
+    header p {
+      margin: 6px 0 0;
+      color: #e0f7fa;
+    }
+    main {
+      max-width: 880px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+    .graphic-card {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+    h2 {
+      margin-top: 0;
+      color: #007b8f;
+      font-size: 20px;
+      margin-bottom: 12px;
+    }
+    .canvas-wrap,
+    .svg-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+    canvas {
+      border: 2px solid #0091a8;
+      border-radius: 6px;
+      background-color: #ffffff;
+      display: block;
+    }
+    svg.marwadi-logo {
+      max-width: 100%;
+      height: auto;
+    }
+    footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 14px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>HTML5 Canvas &amp; SVG Graphics</h1>
+    <p>Marwadi University &bull; Lab Practical 09</p>
+  </header>
+
+  <main>
+    <section class="graphic-card">
+      <h2>1. HTML5 Canvas Shapes (Rectangle, Circle, Line &amp; Text)</h2>
+      <div class="canvas-wrap">
+        <canvas id="shapesCanvas" width="600" height="270">
+          Your browser does not support the HTML5 canvas element.
+        </canvas>
+      </div>
+    </section>
+
+    <section class="graphic-card">
+      <h2>2. Marwadi University SVG Logo</h2>
+      <div class="svg-wrap">
+        <svg
+          class="marwadi-logo"
+          width="460"
+          height="170"
+          viewBox="0 0 460 170"
+          role="img"
+          aria-label="Marwadi University SVG Logo"
+        >
+          <!-- Outer Metallic Shield -->
+          <path
+            d="M32,20 L92,12 L152,20 L152,96 C152,126 122,146 92,158 C62,146 32,126 32,96 Z"
+            fill="#9ca3af"
+          />
+          <!-- Inner Teal Shield -->
+          <path
+            d="M40,27 L92,20 L144,27 L144,94 C144,120 118,137 92,148 C66,137 40,120 40,94 Z"
+            fill="#0097a7"
+            stroke="#ffffff"
+            stroke-width="3"
+          />
+          <!-- White M Monogram Top -->
+          <polyline
+            points="62,48 92,68 122,48"
+            fill="none"
+            stroke="#ffffff"
+            stroke-width="8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <!-- White U / Shield Monogram Bottom -->
+          <path
+            d="M62,66 L62,102 L92,122 L122,102 L122,66"
+            fill="none"
+            stroke="#ffffff"
+            stroke-width="8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <polyline
+            points="76,74 92,86 108,74"
+            fill="none"
+            stroke="#ffffff"
+            stroke-width="6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+
+          <!-- Marwadi University Typography -->
+          <text
+            x="172"
+            y="72"
+            fill="#0f172a"
+            font-family="Arial, Helvetica, sans-serif"
+            font-size="40"
+            font-weight="bold"
+            letter-spacing="1"
+          >
+            Marwadi
+          </text>
+          <text
+            x="174"
+            y="108"
+            fill="#1e293b"
+            font-family="Arial, Helvetica, sans-serif"
+            font-size="28"
+            letter-spacing="5"
+          >
+            University
+          </text>
+          <text
+            x="174"
+            y="134"
+            fill="#475569"
+            font-family="Arial, Helvetica, sans-serif"
+            font-size="13"
+          >
+            Marwadi Chandarana Group
+          </text>
+        </svg>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Marwadi University | Lab Practical 09
+  </footer>
+
+  <script>
+    window.addEventListener("DOMContentLoaded", function () {
+      const canvas = document.getElementById("shapesCanvas");
+      if (!canvas || !canvas.getContext) return;
+      const ctx = canvas.getContext("2d");
+
+      // 1. Rectangle
+      ctx.fillStyle = "#bae6fd";
+      ctx.strokeStyle = "#0284c7";
+      ctx.lineWidth = 3;
+      ctx.fillRect(35, 35, 155, 95);
+      ctx.strokeRect(35, 35, 155, 95);
+
+      // 2. Circle
+      ctx.beginPath();
+      ctx.arc(290, 82, 48, 0, Math.PI * 2);
+      ctx.fillStyle = "#fde68a";
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "#d97706";
+      ctx.stroke();
+
+      // 3. Line
+      ctx.beginPath();
+      ctx.moveTo(395, 130);
+      ctx.lineTo(555, 35);
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = "#0f766e";
+      ctx.stroke();
+
+      // 4. Text
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "bold 20px Arial, sans-serif";
+      ctx.fillText("Rectangle, Circle, Line & Text on HTML5 Canvas", 35, 205);
+    });
+  </script>
+</body>
+</html>

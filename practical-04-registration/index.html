@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Semester Subjects List - Practical 04</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f4f6f9;
+      color: #222;
+      line-height: 1.6;
+    }
+    header {
+      background-color: #1e3a8a;
+      color: #ffffff;
+      padding: 24px 16px;
+      text-align: center;
+    }
+    header p {
+      margin: 6px 0 0;
+      color: #dbeafe;
+    }
+    main {
+      max-width: 860px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+    h2 {
+      margin-top: 0;
+      color: #1e3a8a;
+      font-size: 20px;
+    }
+    ol.main-list > li {
+      margin-bottom: 14px;
+      font-weight: bold;
+      color: #0f172a;
+    }
+    ul.nested-list {
+      margin-top: 6px;
+      font-weight: normal;
+      color: #334155;
+    }
+    ul.nested-list li {
+      margin-bottom: 4px;
+    }
+    a {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .detail-box {
+      border-left: 4px solid #2563eb;
+      padding-left: 14px;
+      margin-bottom: 16px;
+    }
+    .detail-box:last-child {
+      margin-bottom: 0;
+    }
+    .detail-box h3 {
+      margin: 0 0 4px;
+      font-size: 17px;
+      color: #0f172a;
+    }
+    .detail-box p {
+      margin: 0;
+      color: #475569;
+    }
+    footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 14px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>BCA Semester Subjects</h1>
+    <p>Theory &amp; Practical Courses &bull; Lab Practical 04</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Semester Subjects (Ordered &amp; Nested List)</h2>
+      <ol class="main-list">
+        <li>
+          Mathematics
+          <ul class="nested-list">
+            <li>Theory: Core mathematical concepts, logic, matrices, and problem-solving</li>
+            <li>Practical / Tutorial: Analytical problem sets and tutorial exercises</li>
+            <li><a href="#math-details">View Subject Details</a></li>
+          </ul>
+        </li>
+        <li>
+          Basic Web Development (BWD)
+          <ul class="nested-list">
+            <li>Theory: HTML5, CSS3, Bootstrap &amp; Intro to JavaScript</li>
+            <li>Practical: 20 hands-on lab assignments &amp; GitHub Pages hosting</li>
+            <li><a href="#bwd-details">View Subject Details</a></li>
+          </ul>
+        </li>
+        <li>
+          AOC (Architecture &amp; Organization of Computers)
+          <ul class="nested-list">
+            <li>Theory: Number systems, logic gates, CPU architecture, memory &amp; I/O</li>
+            <li>Practical / Lab: Digital logic circuits, instruction flow &amp; lab exercises</li>
+            <li><a href="#aoc-details">View Subject Details</a></li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Subject Details</h2>
+
+      <div id="math-details" class="detail-box">
+        <h3>Mathematics</h3>
+        <p>
+          Focuses on theoretical concepts, analytical reasoning, and structured problem-solving
+          supporting computer science applications.
+        </p>
+      </div>
+
+      <div id="bwd-details" class="detail-box">
+        <h3>Basic Web Development (BWD)</h3>
+        <p>
+          Covers structuring web pages with HTML5, styling layouts with CSS3 and Bootstrap,
+          and building interactive features with JavaScript.
+        </p>
+      </div>
+
+      <div id="aoc-details" class="detail-box">
+        <h3>AOC (Architecture &amp; Organization of Computers)</h3>
+        <p>
+          Explains how computer hardware works internally—including data representation,
+          processor components, memory hierarchy, and execution flow.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Faculty of Computer Applications | Lab Practical 04
+  </footer>
+</body>
+</html>

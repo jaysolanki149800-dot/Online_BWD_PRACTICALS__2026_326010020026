@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Eligibility Checker - Practical 17</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      background-color: #eef3f8;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #007b8f, #0f172a);
+      color: #ffffff;
+      padding: 26px 16px;
+      text-align: center;
+      border-bottom: 4px solid #005664;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 26px;
+    }
+
+    header p {
+      margin: 6px 0 0;
+      color: #e0f7fa;
+      font-size: 14px;
+    }
+
+    main {
+      max-width: 720px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-top: 4px solid #007b8f;
+      border-radius: 10px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    h2 {
+      margin-top: 0;
+      margin-bottom: 12px;
+      color: #007b8f;
+      font-size: 20px;
+    }
+
+    .criteria-note {
+      background-color: #f0f9ff;
+      border-left: 4px solid #007b8f;
+      padding: 12px 14px;
+      border-radius: 6px;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 6px;
+      color: #0f172a;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: #007b8f;
+      box-shadow: 0 0 0 3px rgba(0, 123, 143, 0.15);
+    }
+
+    .btn-group {
+      margin-top: 12px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-check {
+      background-color: #007b8f;
+      color: #ffffff;
+    }
+
+    .btn-check:hover {
+      background-color: #005f6e;
+    }
+
+    .btn-reset {
+      background-color: #e2e8f0;
+      color: #1e293b;
+    }
+
+    .btn-reset:hover {
+      background-color: #cbd5e1;
+    }
+
+    .status-box {
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 5px solid #007b8f;
+      border-radius: 8px;
+      padding: 16px;
+      font-size: 15px;
+    }
+
+    .eligible {
+      color: #15803d;
+      font-weight: 700;
+    }
+
+    .not-eligible {
+      color: #b91c1c;
+      font-weight: 700;
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 14px;
+      color: #475569;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Student Eligibility Checker</h1>
+    <p>Marwadi University &bull; Faculty of Computer Applications &bull; Practical 17</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Enter Student Details</h2>
+
+      <div class="criteria-note">
+        <strong>Eligibility Rules:</strong> Age must be at least <strong>17</strong>, attendance at least
+        <strong>75%</strong>, and qualifying marks at least <strong>50%</strong>.
+      </div>
+
+      <form id="eligibilityForm">
+        <div class="field">
+          <label for="studentName">Student Name</label>
+          <input type="text" id="studentName" placeholder="e.g., Jay Solanki" required />
+        </div>
+
+        <div class="field">
+          <label for="checkType">Check Eligibility For</label>
+          <select id="checkType">
+            <option value="Examination">Examination</option>
+            <option value="Admission">Admission</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="age">Student Age (in years)</label>
+          <input type="number" id="age" min="1" max="100" placeholder="e.g., 18" required />
+        </div>
+
+        <div class="field">
+          <label for="attendance">Attendance Percentage (0 - 100)</label>
+          <input type="number" id="attendance" min="0" max="100" step="any" placeholder="e.g., 82" required />
+        </div>
+
+        <div class="field">
+          <label for="marks">Marks Percentage (0 - 100)</label>
+          <input type="number" id="marks" min="0" max="100" step="any" placeholder="e.g., 68" required />
+        </div>
+
+        <div class="btn-group">
+          <button type="submit" class="btn-check">Check Eligibility</button>
+          <button type="reset" id="resetBtn" class="btn-reset">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Eligibility Status</h2>
+      <div id="statusBox" class="status-box">
+        <p>Fill in the details above and click <strong>Check Eligibility</strong>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Marwadi University | Lab Practical 17
+  </footer>
+
+  <script>
+    function checkEligibility(event) {
+      event.preventDefault();
+
+      const studentName = document.getElementById("studentName").value.trim() || "Student";
+      const checkType = document.getElementById("checkType").value;
+      const age = parseFloat(document.getElementById("age").value);
+      const attendance = parseFloat(document.getElementById("attendance").value);
+      const marks = parseFloat(document.getElementById("marks").value);
+      const statusBox = document.getElementById("statusBox");
+
+      if (
+        isNaN(age) || age <= 0 ||
+        isNaN(attendance) || attendance < 0 || attendance > 100 ||
+        isNaN(marks) || marks < 0 || marks > 100
+      ) {
+        const invalidMsg = "Please enter valid values for age, attendance (0-100%), and marks (0-100%).";
+        alert(invalidMsg);
+        statusBox.innerHTML = '<p class="not-eligible">' + invalidMsg + "</p>";
+        return;
+      }
+
+      const reasons = [];
+      if (age < 17) {
+        reasons.push("Age must be at least 17 years");
+      }
+      if (attendance < 75) {
+        reasons.push("Attendance must be at least 75%");
+      }
+      if (marks < 50) {
+        reasons.push("Marks must be at least 50%");
+      }
+
+      if (reasons.length === 0) {
+        const successMsg =
+          studentName + " is ELIGIBLE for " + checkType +
+          " (Age: " + age + ", Attendance: " + attendance + "%, Marks: " + marks + "%).";
+        alert(successMsg);
+        statusBox.innerHTML =
+          '<p class="eligible">ELIGIBLE for ' + checkType + "</p>" +
+          "<p><strong>Student:</strong> " + studentName + "</p>" +
+          "<p><strong>Age:</strong> " + age + " | <strong>Attendance:</strong> " + attendance + "% | <strong>Marks:</strong> " + marks + "%</p>";
+      } else {
+        const failMsg =
+          studentName + " is NOT ELIGIBLE for " + checkType + ". Reasons: " + reasons.join("; ") + ".";
+        alert(failMsg);
+        statusBox.innerHTML =
+          '<p class="not-eligible">NOT ELIGIBLE for ' + checkType + "</p>" +
+          "<p><strong>Student:</strong> " + studentName + "</p>" +
+          "<p><strong>Reasons:</strong> " + reasons.join(", ") + ".</p>";
+      }
+    }
+
+    document.getElementById("eligibilityForm").addEventListener("submit", checkEligibility);
+
+    document.getElementById("resetBtn").addEventListener("click", function () {
+      document.getElementById("statusBox").innerHTML =
+        '<p>Fill in the details above and click <strong>Check Eligibility</strong>.</p>';
+    });
+  </script>
+</body>
+</html>

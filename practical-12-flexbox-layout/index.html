@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admission Form - Practical 12</title>
+  <style>
+    /* Universal Selector for Box Model */
+    * {
+      box-sizing: border-box;
+    }
+
+    /* Type Selector */
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #eef3f8;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+
+    /* ID Selector for Page Header */
+    #form-header {
+      background-color: #007b8f;
+      color: #ffffff;
+      padding: 26px 16px;
+      margin-bottom: 24px;
+      text-align: center;
+      border-bottom: 4px solid #005664;
+    }
+
+    #form-header h1 {
+      margin: 0;
+      font-size: 28px;
+      text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.25);
+      letter-spacing: 0.5px;
+    }
+
+    #form-header p {
+      margin: 6px 0 0;
+      color: #e0f7fa;
+      font-size: 14px;
+    }
+
+    /* Class Selector for Form Container */
+    .admission-card {
+      max-width: 720px;
+      margin: 0 auto 30px;
+      padding: 26px 28px;
+      background-color: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-top: 5px solid #007b8f;
+      border-radius: 10px;
+    }
+
+    .admission-card h2 {
+      margin-top: 0;
+      margin-bottom: 18px;
+      padding-bottom: 8px;
+      color: #007b8f;
+      font-size: 20px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .field-box {
+      margin-bottom: 16px;
+    }
+
+    /* Descendant & Attribute Selectors */
+    .field-box label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      font-size: 14px;
+      color: #0f172a;
+    }
+
+    .field-box input[type="text"],
+    .field-box input[type="email"],
+    .field-box input[type="tel"],
+    .field-box select,
+    .field-box textarea {
+      width: 100%;
+      padding: 10px 12px;
+      margin: 0;
+      border: 1.5px solid #94a3b8;
+      border-radius: 6px;
+      background-color: #f8fafc;
+      font-size: 14px;
+      font-family: inherit;
+      color: #1e293b;
+    }
+
+    .field-box input:focus,
+    .field-box select:focus,
+    .field-box textarea:focus {
+      outline: none;
+      background-color: #ffffff;
+      border-color: #007b8f;
+      box-shadow: 0 0 0 3px rgba(0, 123, 143, 0.15);
+    }
+
+    .option-row {
+      margin-top: 4px;
+    }
+
+    .option-row label {
+      display: inline-block;
+      margin-right: 18px;
+      margin-bottom: 6px;
+      font-weight: normal;
+      cursor: pointer;
+    }
+
+    .btn-row {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .btn-submit {
+      padding: 11px 22px;
+      margin-right: 10px;
+      background-color: #007b8f;
+      color: #ffffff;
+      border: 2px solid #007b8f;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-submit:hover {
+      background-color: #005f6e;
+      border-color: #005f6e;
+    }
+
+    .btn-reset {
+      padding: 11px 20px;
+      background-color: #f1f5f9;
+      color: #334155;
+      border: 2px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-reset:hover {
+      background-color: #e2e8f0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 14px;
+      color: #475569;
+    }
+  </style>
+</head>
+<body>
+  <header id="form-header">
+    <h1>Student Admission Form</h1>
+    <p>Marwadi University &bull; Faculty of Computer Applications &bull; Practical 12</p>
+  </header>
+
+  <main class="admission-card">
+    <h2>BCA Admission Application</h2>
+
+    <form action="#" method="post">
+      <div class="field-box">
+        <label for="student-name">Full Name</label>
+        <input type="text" id="student-name" name="student-name" placeholder="Enter student full name" required />
+      </div>
+
+      <div class="field-box">
+        <label for="student-email">Email Address</label>
+        <input type="email" id="student-email" name="student-email" placeholder="name@example.com" required />
+      </div>
+
+      <div class="field-box">
+        <label for="student-phone">Mobile Number</label>
+        <input type="tel" id="student-phone" name="student-phone" placeholder="10-digit mobile number" required />
+      </div>
+
+      <div class="field-box">
+        <label>Gender</label>
+        <div class="option-row">
+          <label><input type="radio" name="gender" value="Male" required /> Male</label>
+          <label><input type="radio" name="gender" value="Female" /> Female</label>
+          <label><input type="radio" name="gender" value="Other" /> Other</label>
+        </div>
+      </div>
+
+      <div class="field-box">
+        <label for="program">Select Program</label>
+        <select id="program" name="program" required>
+          <option value="">-- Choose Program --</option>
+          <option value="BCA Online">BCA (Online)</option>
+          <option value="BCA Regular">BCA Regular</option>
+          <option value="B.Sc. IT">B.Sc. IT</option>
+        </select>
+      </div>
+
+      <div class="field-box">
+        <label for="qualification">Previous Qualification</label>
+        <input type="text" id="qualification" name="qualification" placeholder="e.g., 12th Commerce / Science" required />
+      </div>
+
+      <div class="field-box">
+        <label for="address">Permanent Address</label>
+        <textarea id="address" name="address" rows="3" placeholder="Enter complete address" required></textarea>
+      </div>
+
+      <div class="btn-row">
+        <button type="submit" class="btn-submit">Submit Application</button>
+        <button type="reset" class="btn-reset">Clear Form</button>
+      </div>
+    </form>
+  </main>
+
+  <footer>
+    &copy; 2026 Marwadi University | Lab Practical 12
+  </footer>
+</body>
+</html>
